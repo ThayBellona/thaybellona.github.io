@@ -77,6 +77,14 @@ const ICONS = {
     <rect x="5" y="6" width="1" height="5" fill="#fff"/>
     <rect x="10" y="6" width="1" height="5" fill="#fff"/>
     <rect x="6" y="11" width="4" height="1" fill="#fff"/>`),
+  briefcase: svg(`
+    <rect x="5" y="2" width="6" height="3" fill="#000"/>
+    <rect x="6" y="3" width="4" height="1" fill="#c0c0c0"/>
+    <rect x="1" y="5" width="14" height="10" fill="#000"/>
+    <rect x="2" y="6" width="12" height="8" fill="#a0522d"/>
+    <rect x="2" y="6" width="12" height="1" fill="#d2884d"/>
+    <rect x="2" y="9" width="12" height="1" fill="#5c2e10"/>
+    <rect x="7" y="8" width="2" height="3" fill="#ffcc00"/>`),
   doc: svg(`
     <rect x="3" y="1" width="9" height="14" fill="#000"/>
     <rect x="4" y="2" width="7" height="12" fill="#fff"/>
@@ -106,6 +114,7 @@ const APPS = {
     bodyClass: "notepad",
     html: () =>
       `<h2 style="font-family:inherit">${esc(P.nome)}</h2>` +
+      `<p>${esc(P.pronomes)} · ${esc(P.local)}</p>` +
       `<p><b>${esc(P.titulo)}</b></p>` +
       P.sobre.map((t) => `<p>${esc(t)}</p>`).join(""),
   },
@@ -132,6 +141,26 @@ const APPS = {
         <div class="progress sunken">${"<i></i>".repeat(14)}</div>
       </fieldset>
       <div style="text-align:right"><button class="btn98 raised" data-close>OK</button></div>`,
+  },
+
+  carreira: {
+    title: "C:\\Carreira",
+    label: "Carreira",
+    icon: "briefcase",
+    w: 520, h: 420,
+    menu: ["Arquivo", "Editar", "Exibir", "Ajuda"],
+    status: () => `${P.experiencia.length} item(ns)`,
+    html: () =>
+      P.experiencia
+        .map(
+          (x) => `
+        <div class="item raised">
+          <h3>${esc(x.cargo)}</h3>
+          <div class="meta">${esc(x.onde)}${x.periodo ? " · " + esc(x.periodo) : ""}</div>
+          <p style="margin:0">${esc(x.descricao)}</p>
+        </div>`
+        )
+        .join(""),
   },
 
   projetos: {
@@ -165,8 +194,9 @@ const APPS = {
         <div class="item raised">
           <h3>${esc(a.titulo)}</h3>
           <div class="meta">${esc(a.onde)} · ${esc(a.ano)}</div>
+          ${a.autores ? `<div class="meta"><i>${esc(a.autores)}</i></div>` : ""}
           <p>${esc(a.resumo)}</p>
-          <div class="actions">${linkBtn(a.link, "Ler artigo")}</div>
+          <div class="actions">${linkBtn(a.link, "Ler artigo (DOI)")}</div>
         </div>`
         )
         .join(""),
@@ -354,6 +384,7 @@ function selectOrOpen(el, id, e) {
 const DESKTOP = [
   ["computador", "Meu Computador"],
   ["sobre", "sobre-mim.txt"],
+  ["carreira", "Carreira"],
   ["projetos", "Meus Projetos"],
   ["artigos", "Artigos"],
   ["contato", "Contato"],
@@ -367,7 +398,7 @@ function buildDesktop() {
     const icon = id === "github" ? "github" : APPS[id].icon;
     return `<button class="icon" data-open="${id}">${ICONS[icon]}<span>${esc(label)}</span></button>`;
   }).join("");
-  const act = (id) => (id === "github" ? window.open(P.contatos[0].url, "_blank", "noopener") : openWin(id));
+  const act = (id) => (id === "github" ? window.open((P.contatos.find((c) => c.rotulo === "GitHub") || P.contatos[0]).url, "_blank", "noopener") : openWin(id));
   d.addEventListener("click", (e) => {
     const t = e.target.closest("[data-open]");
     if (!t) return;
@@ -384,6 +415,7 @@ function buildDesktop() {
 function buildStart() {
   const items = [
     ["sobre", "Sobre mim"],
+    ["carreira", "Carreira"],
     ["projetos", "Meus Projetos"],
     ["artigos", "Artigos"],
     ["contato", "Contato"],
