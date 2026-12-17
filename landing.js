@@ -21,6 +21,46 @@ function win({ title, icon, body, status, plain, cls = "" }) {
   </div>`;
 }
 
+/* Janela com abas (tab control do Win98) */
+let tabSeq = 0;
+function tabbedWin({ title, icon, tabs }) {
+  const id = "tw" + tabSeq++;
+  return `
+  <div class="win reveal tabbed" data-win>
+    <div class="tb"><span class="ico">${ICONS[icon]}</span><span class="t">${esc(title)}</span>
+      <button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Fechar">✕</button></div>
+    <div class="body plain">
+      <div class="tabs" role="tablist">${tabs
+        .map((t, i) => `<button role="tab" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(t.label)}</button>`)
+        .join("")}</div>
+      ${tabs
+        .map((t, i) => `<div class="tab-panel" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" ${i ? "hidden" : ""}>${t.html}</div>`)
+        .join("")}
+    </div>
+  </div>`;
+}
+
+function bindTabs(root, onShow) {
+  const tabs = $$("[role=tab]", root);
+  const show = (tab) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (onShow) onShow(tab);
+  };
+  tabs.forEach((t, i) => {
+    t.onclick = () => show(t);
+    t.onkeydown = (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n); }
+    };
+  });
+  return show;
+}
+
 /* ---------------- conteúdo ---------------- */
 function render() {
   $$("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon] || ""));
@@ -41,20 +81,19 @@ function render() {
   $("#tabby-feat").innerHTML = (tabby.recursos || []).map((r) => `<li>${esc(r)}</li>`).join("");
   $("#tabby-links").innerHTML = linkBtn(tabby.demo, "Instalar no Chrome") + linkBtn(tabby.codigo, "Código");
 
-  // outros projetos
-  $("#proj-list").innerHTML = P.projetos
-    .filter((p) => !p.destaque)
-    .map((p) =>
-      win({
-        title: p.nome,
-        icon: "folder",
-        cls: "proj",
-        body: `<h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>
+  // outros projetos, numa janela com abas
+  $("#proj-list").innerHTML = tabbedWin({
+    title: "C:\\Meus Projetos",
+    icon: "folder",
+    tabs: P.projetos
+      .filter((p) => !p.destaque)
+      .map((p) => ({
+        label: p.nome,
+        html: `<h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>
           <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
           <div class="btns">${linkBtn(p.demo, "Ver online")}${linkBtn(p.codigo, "Código")}</div>`,
-      })
-    )
-    .join("");
+      })),
+  });
 
   // carreira
   $("#timeline").innerHTML = P.experiencia
@@ -69,25 +108,21 @@ function render() {
     )
     .join("");
 
-  // artigos
-  $("#art-list").innerHTML = P.artigos
-    .map((a) =>
-      win({
-        title: `${a.titulo.split(":")[0]}.pdf`,
-        icon: "book",
-        cls: "art",
-        plain: true,
-        status: esc(a.ano),
-        body: `<div class="paper">
-            <h3>${esc(a.titulo)}</h3>
-            <div class="meta">${esc(a.onde)} · ${esc(a.ano)}</div>
-            ${a.autores ? `<div class="authors">${esc(a.autores)}</div>` : ""}
-            <p>${esc(a.resumo)}</p>
-          </div>
-          <div class="btns">${linkBtn(a.link, "📄 Ler artigo (DOI)")}</div>`,
-      })
-    )
-    .join("");
+  // artigos, numa janela com abas
+  $("#art-list").innerHTML = tabbedWin({
+    title: "C:\\Artigos",
+    icon: "book",
+    tabs: P.artigos.map((a) => ({
+      label: a.aba || a.titulo,
+      html: `<div class="paper art">
+          <h3>${esc(a.titulo)}</h3>
+          <div class="meta">${esc(a.onde)} · ${esc(a.ano)}</div>
+          ${a.autores ? `<div class="authors">${esc(a.autores)}</div>` : ""}
+          <p>${esc(a.resumo)}</p>
+        </div>
+        <div class="btns">${linkBtn(a.link, "📄 Ler artigo (DOI)")}</div>`,
+    })),
+  });
 
   // habilidades em árvore
   const grpIcon = { "Business Intelligence": "chart", Linguagens: "doc", Web: "globe", Design: "notepad", Hardware: "computer" };
@@ -227,19 +262,10 @@ function setupTabby() {
   const status = (t) => ($("#tabby-status").textContent = t);
 
   // abas
-  const tabs = $$(".tabby-win [role=tab]");
-  const show = (id) => {
-    tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.tab === id));
-    $$(".tabby-win [role=tabpanel]").forEach((p) => (p.hidden = p.id !== id));
-    if (id === "t-exportar") preview();
-  };
-  tabs.forEach((t, i) => {
-    t.onclick = () => show(t.dataset.tab);
-    t.onkeydown = (e) => {
-      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n.dataset.tab); }
-    };
-  });
+  const tabEls = $$(".tabby-win [role=tab]");
+  tabEls.forEach((t) => t.setAttribute("aria-controls", t.dataset.tab));
+  const showTab = bindTabs($(".tabby-win"), (t) => { if (t.dataset.tab === "t-exportar") preview(); });
+  const show = (id) => showTab(tabEls.find((t) => t.dataset.tab === id));
 
   $("#scan").onclick = () => {
     const bar = $("#scan-prog"), fill = $("i", bar), list = $("#found");
@@ -343,28 +369,10 @@ function setupTaskbar() {
 
   const clock = () => ($("#clock").textContent = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
   clock(); setInterval(clock, 10000);
-
-  // CRT liga/desliga (lembra a escolha)
-  const crtBtn = $("#crt-toggle");
-  const setCrt = (on) => { document.body.classList.toggle("crt", on); crtBtn.setAttribute("aria-pressed", on); localStorage.setItem("crt", on ? "1" : "0"); };
-  setCrt(localStorage.getItem("crt") !== "0");
-  crtBtn.onclick = () => setCrt(!document.body.classList.contains("crt"));
-
-  // a Tabby passeia pela tela
-  const walker = $("#walker");
-  walker.innerHTML = ICONS.cat;
-  const walk = () => { if (reduced) return; walker.classList.remove("go"); void walker.offsetWidth; walker.classList.add("go"); };
-  $("#cat-btn").onclick = walk;
-  setTimeout(walk, 4000);
-  // digitar "tabby" em qualquer lugar também chama o gato
-  let buf = "";
-  document.addEventListener("keydown", (e) => {
-    buf = (buf + e.key.toLowerCase()).slice(-5);
-    if (buf === "tabby") walk();
-  });
 }
 
 render();
+$$(".tabbed").forEach((w) => bindTabs(w));
 setupWindows();
 typer();
 setupTabby();

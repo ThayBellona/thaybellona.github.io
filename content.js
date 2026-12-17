@@ -131,6 +131,7 @@ const PORTFOLIO = {
 
   artigos: [
     {
+      aba: "📻 Rádio FM + IA",
       titulo: "Extração e Análise de Dados de Rádio FM: Utilizando SDR com Inteligência Artificial",
       onde: "Anais Estendidos do XXXII WebMedia (SBC) · também apresentado no XI ConCT (IFAC)",
       ano: "2026",
@@ -140,6 +141,7 @@ const PORTFOLIO = {
       link: "https://doi.org/10.5753/webmedia_estendido.2026.34493",
     },
     {
+      aba: "💜 Mulheres na TI",
       titulo: "Barreiras Invisíveis à Permanência de Mulheres na Tecnologia: Relato de Experiências na Amazônia Ocidental",
       onde: "20º Women in Information Technology (WIT) · 46º CSBC, Gramado/RS",
       ano: "2026",

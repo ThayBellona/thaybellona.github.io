@@ -7,9 +7,10 @@ Portfólio da Thay Bellona, analista de dados (Power BI), desenvolvedora web e d
 ## O que tem
 
 - Hero retrowave com sol, montanhas e grade neon em movimento
-- Janelas Win98 que dá para arrastar, minimizar, maximizar e fechar. Ao fechar, a janela vira um ícone para abrir de novo.
-- **Demo interativa da Tabby**: um painel fictício de Power BI e o popup da extensão com abas (Extrair, Exportar, Sobre), que procura as tabelas, mostra a prévia em CSV/JSON/HTML e baixa o arquivo
-- Barra de tarefas com menu Iniciar, que mostra a seção atual, efeito CRT liga/desliga e uma gata que passeia pela tela (clique no 🐱 ou digite `tabby`)
+- Janelas Win98 que dá para arrastar, minimizar, maximizar e fechar
+- Projetos e artigos organizados em janelas com abas
+- **Demo interativa da Tabby**: um painel fictício de Power BI e o popup da extensão com abas (Extrair, Exportar, Sobre)
+- Barra de tarefas com menu Iniciar, que mostra a seção em que você está
 - [Modo desktop clássico](desktop.html): a área de trabalho ThayOS 98 original
 
 ## Como editar
@@ -25,4 +26,4 @@ Todo o conteúdo fica em [`content.js`](content.js): sobre mim, habilidades, car
 
 ## Tecnologias
 
-HTML, CSS e JavaScript puro, sem frameworks. Fontes do Google Fonts (Monoton, VT323 e Press Start 2P).
+HTML, CSS e JavaScript puro, sem frameworks. Fontes do Google Fonts (Monoton e VT323).

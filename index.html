@@ -10,10 +10,10 @@
   <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Monoton&family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Monoton&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="landing.css">
 </head>
-<body class="crt">
+<body>
   <a class="skip" href="#sobre">Pular para o conteúdo</a>
 
   <!-- ============ HERO ============ -->
@@ -49,7 +49,7 @@
   <main>
     <!-- ============ SOBRE ============ -->
     <section id="sobre" class="sec">
-      <h2 class="sec-title"><span>01</span> Sobre mim</h2>
+      <h2 class="sec-title">Sobre mim</h2>
       <div class="cols">
         <div class="win reveal" data-win>
           <div class="tb"><span class="ico" data-icon="notepad"></span><span class="t">sobre-mim.txt - Bloco de Notas</span>
@@ -74,7 +74,7 @@
 
     <!-- ============ TABBY ============ -->
     <section id="tabby" class="sec">
-      <h2 class="sec-title"><span>02</span> Projeto em destaque</h2>
+      <h2 class="sec-title">Projeto em destaque: Tabby</h2>
       <p class="lead">Painel de Power BI mostra o dado mas não deixa baixar? A <b>Tabby</b> resolve. Faça o teste aqui embaixo 👇 <small>(painel com dados fictícios)</small></p>
 
       <div class="tabby-demo">
@@ -139,25 +139,25 @@
 
     <!-- ============ PROJETOS ============ -->
     <section id="projetos" class="sec">
-      <h2 class="sec-title"><span>03</span> Outros projetos</h2>
-      <div class="grid-wins" id="proj-list"></div>
+      <h2 class="sec-title">Outros projetos</h2>
+      <div id="proj-list"></div>
     </section>
 
     <!-- ============ CARREIRA ============ -->
     <section id="carreira" class="sec">
-      <h2 class="sec-title"><span>04</span> Carreira</h2>
+      <h2 class="sec-title">Carreira</h2>
       <div class="timeline" id="timeline"></div>
     </section>
 
     <!-- ============ ARTIGOS ============ -->
     <section id="artigos" class="sec">
-      <h2 class="sec-title"><span>05</span> Artigos</h2>
-      <div class="grid-wins two" id="art-list"></div>
+      <h2 class="sec-title">Artigos</h2>
+      <div id="art-list"></div>
     </section>
 
     <!-- ============ HABILIDADES ============ -->
     <section id="habilidades" class="sec">
-      <h2 class="sec-title"><span>06</span> Habilidades & conquistas</h2>
+      <h2 class="sec-title">Habilidades e conquistas</h2>
       <div class="cols">
         <div class="win reveal" data-win>
           <div class="tb"><span class="ico" data-icon="gear"></span><span class="t">Gerenciador de Dispositivos</span>
@@ -174,7 +174,7 @@
 
     <!-- ============ CONTATO ============ -->
     <section id="contato" class="sec contato">
-      <h2 class="neon small" data-text="VAMOS CONVERSAR?">VAMOS CONVERSAR?</h2>
+      <h2 class="sec-title center">Vamos conversar?</h2>
       <div class="win reveal contact-win" data-win>
         <div class="tb"><span class="ico" data-icon="mail"></span><span class="t">Nova mensagem</span>
           <button data-min aria-label="Minimizar">_</button><button data-close aria-label="Fechar">✕</button></div>
@@ -196,8 +196,6 @@
     <button class="start" id="start" aria-haspopup="menu" aria-expanded="false"><span data-icon="logo"></span>Iniciar</button>
     <div class="tasks" id="tasks"></div>
     <div class="tray">
-      <button id="crt-toggle" title="Liga/desliga efeito de monitor CRT" aria-pressed="true">📺</button>
-      <button id="cat-btn" title="Chamar a Tabby">🐱</button>
       <span id="clock"></span>
     </div>
   </nav>
@@ -206,7 +204,6 @@
     <ul id="start-list"></ul>
   </div>
 
-  <div class="walker" id="walker" aria-hidden="true"></div>
   <div class="shutdown" id="shutdown">Agora você pode desligar o computador com segurança.<small>(clique para voltar)</small></div>
 
   <script src="content.js"></script>
