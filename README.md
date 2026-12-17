@@ -1,6 +1,6 @@
 # Thay Bellona · Portfólio
 
-Portfólio da Thay Bellona, analista de dados (Power BI), desenvolvedora web e designer gráfica. É uma landing page no estilo Windows 98 clássico em que cada seção é uma janela no estilo Windows 98.
+Portfólio da Thay Bellona, analista de dados (Power BI), desenvolvedora web e designer gráfica. É uma landing page no estilo Windows 98 clássico em que cada seção é uma janela.
 
 **Site:** https://thaybellona.github.io
 
