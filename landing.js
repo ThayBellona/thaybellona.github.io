@@ -369,6 +369,16 @@ function setupTaskbar() {
 
   const clock = () => ($("#clock").textContent = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
   clock(); setInterval(clock, 10000);
+
+  // efeito de monitor antigo: liga/desliga e lembra a escolha
+  const crtBtn = $("#crt-toggle");
+  const setCrt = (on) => {
+    document.body.classList.toggle("crt", on);
+    crtBtn.setAttribute("aria-pressed", on);
+    localStorage.setItem("crt", on ? "1" : "0");
+  };
+  setCrt(localStorage.getItem("crt") !== "0");
+  crtBtn.onclick = () => setCrt(!document.body.classList.contains("crt"));
 }
 
 render();

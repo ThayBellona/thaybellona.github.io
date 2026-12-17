@@ -1,16 +1,16 @@
 # Thay Bellona · Portfólio
 
-Portfólio da Thay Bellona, analista de dados (Power BI), desenvolvedora web e designer gráfica. É uma landing page retrowave em que cada seção é uma janela no estilo Windows 98.
+Portfólio da Thay Bellona, analista de dados (Power BI), desenvolvedora web e designer gráfica. É uma landing page fofa e clássica em que cada seção é uma janela no estilo Windows 98.
 
 **Site:** https://thaybellona.github.io
 
 ## O que tem
 
-- Hero retrowave com sol, montanhas e grade neon em movimento
+- Topo fofo em tons pastel, com nuvens de pixel e brilhinhos
 - Janelas Win98 que dá para arrastar, minimizar, maximizar e fechar
 - Projetos e artigos organizados em janelas com abas
 - **Demo interativa da Tabby**: um painel fictício de Power BI e o popup da extensão com abas (Extrair, Exportar, Sobre)
-- Barra de tarefas com menu Iniciar, que mostra a seção em que você está
+- Barra de tarefas com menu Iniciar, que mostra a seção em que você está, e efeito de monitor antigo que liga e desliga (📺)
 - [Modo desktop clássico](desktop.html): a área de trabalho ThayOS 98 original
 
 ## Como editar
@@ -26,4 +26,4 @@ Todo o conteúdo fica em [`content.js`](content.js): sobre mim, habilidades, car
 
 ## Tecnologias
 
-HTML, CSS e JavaScript puro, sem frameworks. Fontes do Google Fonts (Monoton e VT323).
+HTML, CSS e JavaScript puro, sem frameworks. Fontes do Google Fonts (Pixelify Sans e VT323).

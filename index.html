@@ -10,22 +10,22 @@
   <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Monoton&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="landing.css">
 </head>
-<body>
+<body class="crt">
   <a class="skip" href="#sobre">Pular para o conteúdo</a>
 
   <!-- ============ HERO ============ -->
   <header class="hero" id="topo">
-    <div class="sky"></div>
-    <div class="sun"></div>
-    <div class="mountains"></div>
-    <div class="grid"></div>
+    <div class="sky" aria-hidden="true">
+      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
+      <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span>
+    </div>
 
     <div class="hero-inner">
       <p class="eyebrow">ThayOS 98 · carregado com sucesso</p>
-      <h1 class="neon" data-text="THAY BELLONA">THAY BELLONA</h1>
+      <h1 class="hello">Thay Bellona</h1>
       <p class="typer"><span id="typer"></span><span class="caret">▌</span></p>
 
       <div class="win hero-win" data-win>
@@ -196,6 +196,7 @@
     <button class="start" id="start" aria-haspopup="menu" aria-expanded="false"><span data-icon="logo"></span>Iniciar</button>
     <div class="tasks" id="tasks"></div>
     <div class="tray">
+      <button id="crt-toggle" title="Liga/desliga efeito de monitor antigo" aria-pressed="true">📺</button>
       <span id="clock"></span>
     </div>
   </nav>
