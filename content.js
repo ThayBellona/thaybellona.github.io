@@ -12,7 +12,7 @@ const PORTFOLIO = {
 
   sobre: [
     "Olá! Eu sou a Thay. 👋",
-    "Sou desenvolvedora formada em Sistemas pelo IFAC e trabalho com dados no Tribunal de Justiça do Acre (TJAC), na área de estatística e produtividade. Minha especialidade é Power BI: transformo números do Judiciário em painéis, indicadores e previsões que ajudam a guiar decisões.",
+    "Sou desenvolvedora formada em Sistemas pelo IFAC e já trabalhei com dados no Tribunal de Justiça do Acre (TJAC), na área de estatística e produtividade, criando painéis, indicadores e previsões que ajudaram a guiar decisões. Minha especialidade é Power BI.",
     "Antes dos dados, vim do design gráfico, com CorelDraw, Photoshop e Illustrator, e do desenvolvimento front-end e web design, com destaque para a U-Tech, empresa júnior da U-Verse. Também me especializei em IoT, Arduino e Business Intelligence pelo IFAC.",
     "Na pesquisa, publiquei sobre análise de rádio FM com SDR e inteligência artificial (WebMedia 2026 · SBC) e sobre as barreiras que afastam mulheres da tecnologia (WIT 2026 · CSBC).",
     "Gosto de juntar criatividade e tecnologia para resolver problemas reais. Estou aberta a novos desafios: presencial, híbrido ou remoto.",
@@ -53,14 +53,14 @@ const PORTFOLIO = {
     {
       cargo: "Assessora Técnica em Análise de Dados",
       onde: "Tribunal de Justiça do Acre (TJAC)",
-      periodo: "Atual",
+      periodo: "2026",
       descricao:
-        "Estatística e produtividade: painéis interativos e relatórios estratégicos com Power BI, Qlik e Python/R, ETL, modelagem de dados e automação de rotinas. Uso PHP e SQL em soluções de extração e integração de dados. Acompanhei os indicadores do Prêmio CNJ de Qualidade no ano em que o TJAC conquistou, pela primeira vez, o Selo Diamante.",
+        "Estatística e produtividade: criei painéis interativos e relatórios estratégicos com Power BI, Qlik e Python/R, trabalhei com ETL e modelagem de dados e automatizei rotinas. Usei PHP e SQL em soluções de extração e integração de dados. Acompanhei os indicadores do Prêmio CNJ de Qualidade no ano em que o TJAC conquistou, pela primeira vez, o Selo Diamante.",
     },
     {
       cargo: "Estagiária em Dados",
       onde: "Tribunal de Justiça do Acre (TJAC)",
-      periodo: "",
+      periodo: "2024 – 2026",
       descricao:
         "Monitoramento de metas e predição de resultados com Power BI. As projeções ajudaram a guiar as estratégias do Tribunal até o Selo Ouro no Prêmio CNJ de Qualidade.",
     },
@@ -102,13 +102,13 @@ const PORTFOLIO = {
       ],
       site: "https://thaybellona.github.io/tabby/",
       demo: "https://chromewebstore.google.com/detail/kopngbmbombajldpncdagbbmfnmffdog?utm_source=item-share-cb",
-      codigo: "https://github.com/ThayBellona/tabby",
+      codigo: "",
     },
     {
       nome: "Sistema SDR Inteligente",
       descricao:
-        "Ferramenta de código aberto que capta rádio FM com receptores RTL-SDR de baixo custo, transcreve as falas com o Whisper e extrai padrões do discurso com PLN, tudo processado localmente. Transforma ondas de rádio em dados estruturados e auditáveis, com aplicação em OSINT e controle social.",
-      tags: ["Python", "Whisper", "PLN", "RTL-SDR", "Power BI"],
+        "Ferramenta de código aberto que capta rádio FM com receptores RTL-SDR de baixo custo, transcreve as falas com o Whisper e extrai padrões do discurso com PLN, tudo processado localmente. Os resultados viram painéis no Power BI: ondas de rádio transformadas em dados estruturados e auditáveis, com aplicação em OSINT e controle social.",
+      tags: ["Power BI", "Python", "Whisper", "PLN", "RTL-SDR"],
       demo: "",
       codigo: "https://github.com/ThayBellona/Sistema-SDR-Inteligente-TCC",
     },
