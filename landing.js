@@ -79,7 +79,10 @@ function render() {
   // Tabby
   const tabby = P.projetos.find((p) => p.destaque);
   $("#tabby-feat").innerHTML = (tabby.recursos || []).map((r) => `<li>${esc(r)}</li>`).join("");
-  $("#tabby-links").innerHTML = linkBtn(tabby.demo, "Instalar no Chrome") + linkBtn(tabby.codigo, "Código");
+  const tabbyLinks =
+    linkBtn(tabby.demo, "🧩 Instalar no Chrome") + linkBtn(tabby.site, "🌐 Página da Tabby") + linkBtn(tabby.codigo, "Código");
+  $("#tabby-links").innerHTML = tabbyLinks;
+  $("#tabby-top-links").innerHTML = tabbyLinks;
 
   // outros projetos, numa janela com abas
   $("#proj-list").innerHTML = tabbedWin({
@@ -91,7 +94,7 @@ function render() {
         label: p.nome,
         html: `<h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p>
           <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-          <div class="btns">${linkBtn(p.demo, "Ver online")}${linkBtn(p.codigo, "Código")}</div>`,
+          <div class="btns">${linkBtn(p.demo, "Ver online")}${linkBtn(p.site, "Página")}${linkBtn(p.codigo, "Código")}</div>`,
       })),
   });
 

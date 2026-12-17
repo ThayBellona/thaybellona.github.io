@@ -122,6 +122,7 @@ body.crt::after {
 .btn:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
 .btn.wide { width: 100%; }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+.btns.left { justify-content: flex-start; margin: -8px 0 22px; }
 .notepad { font: 15px/1.6 var(--ui); white-space: normal; }
 .notepad p { margin: 0 0 10px; }
 .notepad.small { font-size: 13px; }

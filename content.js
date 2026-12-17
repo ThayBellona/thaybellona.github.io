@@ -100,13 +100,14 @@ const PORTFOLIO = {
         "Também lê tabelas HTML de outros sites",
         "Roda 100% no navegador, sem coletar seus dados",
       ],
-      demo: "https://chromewebstore.google.com/detail/kopngbmbombajldpncdagbbmfnmffdog",
+      site: "https://thaybellona.github.io/tabby/",
+      demo: "https://chromewebstore.google.com/detail/kopngbmbombajldpncdagbbmfnmffdog?utm_source=item-share-cb",
       codigo: "https://github.com/ThayBellona/tabby",
     },
     {
       nome: "Sistema SDR Inteligente",
       descricao:
-        "Meu TCC: ferramenta de código aberto que capta rádio FM com receptores RTL-SDR de baixo custo, transcreve as falas com o Whisper e extrai padrões do discurso com PLN, tudo processado localmente. Transforma ondas de rádio em dados estruturados e auditáveis, com aplicação em OSINT e controle social.",
+        "Ferramenta de código aberto que capta rádio FM com receptores RTL-SDR de baixo custo, transcreve as falas com o Whisper e extrai padrões do discurso com PLN, tudo processado localmente. Transforma ondas de rádio em dados estruturados e auditáveis, com aplicação em OSINT e controle social.",
       tags: ["Python", "Whisper", "PLN", "RTL-SDR", "Power BI"],
       demo: "",
       codigo: "https://github.com/ThayBellona/Sistema-SDR-Inteligente-TCC",

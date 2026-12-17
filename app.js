@@ -157,7 +157,7 @@ function projetoApp(i) {
         <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       </div>
       <div class="actions" style="justify-content:flex-end">
-        ${linkBtn(p.demo, "Ver online")}${linkBtn(p.codigo, "Código")}
+        ${linkBtn(p.demo, p.site ? "Instalar" : "Ver online")}${linkBtn(p.site, "Página")}${linkBtn(p.codigo, "Código")}
         <button class="btn98 raised" data-close>Fechar</button>
       </div>`,
   };
