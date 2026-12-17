@@ -27,3 +27,5 @@ Todo o conteúdo fica em [`content.js`](content.js): sobre mim, habilidades, car
 ## Tecnologias
 
 HTML, CSS e JavaScript puro, sem frameworks. Fontes do Google Fonts (Pixelify Sans e VT323).
+
+> **Dica:** os arquivos `.css` e `.js` são carregados com `?v=...` no fim do endereço. Quando mudar algum deles, troque esse valor no `index.html` (e no `desktop.html`). Assim o navegador de quem visita busca a versão nova em vez de usar a antiga guardada no cache.
