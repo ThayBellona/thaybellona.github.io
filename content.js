@@ -53,14 +53,14 @@ const PORTFOLIO = {
     {
       cargo: "Assessora Técnica em Análise de Dados",
       onde: "Tribunal de Justiça do Acre (TJAC)",
-      periodo: "2026",
+      periodo: "",
       descricao:
         "Estatística e produtividade: criei painéis interativos e relatórios estratégicos com Power BI, Qlik e Python/R, trabalhei com ETL e modelagem de dados e automatizei rotinas. Usei PHP e SQL em soluções de extração e integração de dados. Acompanhei os indicadores do Prêmio CNJ de Qualidade no ano em que o TJAC conquistou, pela primeira vez, o Selo Diamante.",
     },
     {
       cargo: "Estagiária em Dados",
       onde: "Tribunal de Justiça do Acre (TJAC)",
-      periodo: "2024 – 2026",
+      periodo: "",
       descricao:
         "Monitoramento de metas e predição de resultados com Power BI. As projeções ajudaram a guiar as estratégias do Tribunal até o Selo Ouro no Prêmio CNJ de Qualidade.",
     },
@@ -154,7 +154,7 @@ const PORTFOLIO = {
   ],
 
   contatos: [
-    { rotulo: "LinkedIn", url: "https://www.linkedin.com/in/thay-bellona-068715386/" },
+    { rotulo: "LinkedIn", url: "https://www.linkedin.com/in/thay-bellona-%F0%9F%8F%B3%EF%B8%8F%E2%80%8D%E2%9A%A7%EF%B8%8F-068715386/" },
     { rotulo: "GitHub", url: "https://github.com/ThayBellona" },
     { rotulo: "E-mail", url: "mailto:thaybellona@gmail.com" },
   ],
