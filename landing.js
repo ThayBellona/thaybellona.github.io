@@ -66,7 +66,7 @@ function render() {
   $$("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon] || ""));
 
   $("#sobre-txt").innerHTML =
-    `<p><b>${esc(P.nome)}</b> · ${esc(P.pronomes)} · ${esc(P.local)}</p>` +
+    `<p><b>${esc(P.nome)}</b> · ${esc(P.pronomes)}${P.local ? " · " + esc(P.local) : ""}</p>` +
     P.sobre.map((t) => `<p>${esc(t)}</p>`).join("");
 
   $("#sys-props").innerHTML = `

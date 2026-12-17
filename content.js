@@ -7,7 +7,7 @@ const PORTFOLIO = {
   nome: "Thay Bellona",
   pronomes: "ela/delu",
   titulo: "Analista de Dados · Power BI · Desenvolvedora Web · Designer Gráfica",
-  local: "Rio Branco, Acre",
+  local: "",
   sistema: "ThayOS 98",
 
   sobre: [

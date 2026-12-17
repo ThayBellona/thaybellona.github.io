@@ -22,7 +22,7 @@ const APPS = {
     bodyClass: "notepad",
     html: () =>
       `<h2 style="font-family:inherit">${esc(P.nome)}</h2>` +
-      `<p>${esc(P.pronomes)} · ${esc(P.local)}</p>` +
+      `<p>${esc(P.pronomes)}${P.local ? " · " + esc(P.local) : ""}</p>` +
       `<p><b>${esc(P.titulo)}</b></p>` +
       P.sobre.map((t) => `<p>${esc(t)}</p>`).join(""),
   },
