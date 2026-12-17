@@ -3,33 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thay Bellona · Portfólio</title>
-  <meta name="description" content="Thay Bellona: analista de dados (Power BI), desenvolvedora web e designer gráfica. Projetos, artigos e contato numa área de trabalho estilo Windows 98.">
+  <title>Thay Bellona · Dados, Web & Design</title>
+  <meta name="description" content="Thay Bellona: analista de dados especialista em Power BI, desenvolvedora web e designer gráfica. Projetos, artigos e contato.">
+  <meta property="og:title" content="Thay Bellona · Dados, Web & Design">
+  <meta property="og:description" content="Analista de dados (Power BI), desenvolvedora web e designer gráfica. Criadora da Tabby, extensão que extrai tabelas de painéis Power BI.">
   <link rel="icon" type="image/png" href="assets/favicon-32x32.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Monoton&family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
 </head>
-<body>
-  <div id="boot" aria-hidden="true">
-    <div class="logo"></div>
-    <div class="bar sunken"><i></i></div>
-    <div>Iniciando… (clique para pular)</div>
-  </div>
+<body class="crt">
+  <a class="skip" href="#sobre">Pular para o conteúdo</a>
 
-  <main id="desktop" aria-label="Área de trabalho"></main>
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="topo">
+    <div class="sky"></div>
+    <div class="sun"></div>
+    <div class="mountains"></div>
+    <div class="grid"></div>
 
-  <nav id="start-menu" aria-label="Menu Iniciar"></nav>
+    <div class="hero-inner">
+      <p class="eyebrow">ThayOS 98 · carregado com sucesso</p>
+      <h1 class="neon" data-text="THAY BELLONA">THAY BELLONA</h1>
+      <p class="typer"><span id="typer"></span><span class="caret">▌</span></p>
 
-  <footer id="taskbar">
-    <button id="start" class="btn98 raised" aria-haspopup="menu" aria-expanded="false">Iniciar</button>
-    <div id="tasks"></div>
-    <div id="tray"><span id="clock"></span></div>
+      <div class="win hero-win" data-win>
+        <div class="tb"><span class="ico" data-icon="notepad"></span><span class="t">bem-vinda.exe</span>
+          <button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Fechar">✕</button></div>
+        <div class="body plain">
+          <div class="dialog">
+            <span class="big-ico" data-icon="cat"></span>
+            <p>Olá! Você encontrou meu cantinho na internet.<br>Aqui tem <b>dados</b>, <b>código</b>, <b>design</b> e um gato chamado <b>Tabby</b>.</p>
+          </div>
+          <div class="btns">
+            <a class="btn" href="#tabby">Conhecer a Tabby</a>
+            <a class="btn" href="#sobre">Rolar ▼</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#sobre" aria-label="Rolar para baixo">▼</a>
+  </header>
+
+  <main>
+    <!-- ============ SOBRE ============ -->
+    <section id="sobre" class="sec">
+      <h2 class="sec-title"><span>01</span> Sobre mim</h2>
+      <div class="cols">
+        <div class="win reveal" data-win>
+          <div class="tb"><span class="ico" data-icon="notepad"></span><span class="t">sobre-mim.txt - Bloco de Notas</span>
+            <button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Fechar">✕</button></div>
+          <div class="menu"><span>Arquivo</span><span>Editar</span><span>Pesquisar</span><span>Ajuda</span></div>
+          <div class="body notepad" id="sobre-txt"></div>
+        </div>
+        <div class="stack">
+          <div class="win reveal" data-win>
+            <div class="tb"><span class="ico" data-icon="computer"></span><span class="t">Propriedades do Sistema</span>
+              <button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Fechar">✕</button></div>
+            <div class="body plain" id="sys-props"></div>
+          </div>
+          <div class="win reveal" data-win>
+            <div class="tb"><span class="ico" data-icon="notepad"></span><span class="t">cursos.txt</span>
+              <button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Fechar">✕</button></div>
+            <div class="body notepad small" id="cursos"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TABBY ============ -->
+    <section id="tabby" class="sec">
+      <h2 class="sec-title"><span>02</span> Projeto em destaque</h2>
+      <p class="lead">Painel de Power BI mostra o dado mas não deixa baixar? A <b>Tabby</b> resolve. Faça o teste aqui embaixo 👇 <small>(painel com dados fictícios)</small></p>
+
+      <div class="tabby-demo">
+        <!-- painel falso -->
+        <div class="win reveal report-win" data-win>
+          <div class="tb"><span class="ico" data-icon="chart"></span><span class="t">Painel Estatístico - Navegador da Web</span>
+            <button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Fechar">✕</button></div>
+          <div class="addr"><span>Endereço</span><div class="field">https://painel.exemplo.gov.br/estatisticas</div></div>
+          <div class="body report">
+            <div class="cards">
+              <div class="card" data-visual="v1"><small>Casos novos</small><b>12.480</b></div>
+              <div class="card" data-visual="v2"><small>Casos baixados</small><b>13.115</b></div>
+              <div class="card" data-visual="v3"><small>Taxa de congestionamento</small><b>58,2%</b></div>
+            </div>
+            <div class="report-row">
+              <div class="chart" data-visual="v4">
+                <small>Baixados por mês</small>
+                <div class="bars" id="bars"></div>
+              </div>
+              <div class="table" data-visual="v5">
+                <small>Produtividade por unidade</small>
+                <table id="rep-table"></table>
+              </div>
+            </div>
+            <div class="nodl">⛔ Exportação de dados desativada neste relatório</div>
+          </div>
+        </div>
+
+        <!-- popup da Tabby -->
+        <div class="win reveal tabby-win" data-win>
+          <div class="tb"><span class="ico" data-icon="cat"></span><span class="t">Tabby – Extrator de Tabelas BI</span>
+            <button data-min aria-label="Minimizar">_</button><button data-close aria-label="Fechar">✕</button></div>
+          <div class="body plain">
+            <div class="tabs" role="tablist">
+              <button role="tab" aria-selected="true" data-tab="t-extrair">Extrair</button>
+              <button role="tab" aria-selected="false" data-tab="t-exportar">Exportar</button>
+              <button role="tab" aria-selected="false" data-tab="t-sobre">Sobre</button>
+            </div>
+            <div class="tab-panel" id="t-extrair" role="tabpanel">
+              <button class="btn wide" id="scan">🔍 Procurar tabelas na página</button>
+              <div class="progress" id="scan-prog" hidden><i></i></div>
+              <ul class="found" id="found"></ul>
+            </div>
+            <div class="tab-panel" id="t-exportar" role="tabpanel" hidden>
+              <fieldset><legend>Formato</legend>
+                <label><input type="radio" name="fmt" value="csv" checked> CSV</label>
+                <label><input type="radio" name="fmt" value="json"> JSON</label>
+                <label><input type="radio" name="fmt" value="html"> HTML</label>
+              </fieldset>
+              <pre class="preview" id="preview">Procure as tabelas primeiro na aba "Extrair" 😺</pre>
+              <button class="btn" id="dl">💾 Baixar</button>
+            </div>
+            <div class="tab-panel" id="t-sobre" role="tabpanel" hidden>
+              <ul class="feat" id="tabby-feat"></ul>
+              <div class="btns" id="tabby-links"></div>
+            </div>
+          </div>
+          <div class="status"><div id="tabby-status">Pronta.</div><div>🐱 v1.0</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section id="projetos" class="sec">
+      <h2 class="sec-title"><span>03</span> Outros projetos</h2>
+      <div class="grid-wins" id="proj-list"></div>
+    </section>
+
+    <!-- ============ CARREIRA ============ -->
+    <section id="carreira" class="sec">
+      <h2 class="sec-title"><span>04</span> Carreira</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- ============ ARTIGOS ============ -->
+    <section id="artigos" class="sec">
+      <h2 class="sec-title"><span>05</span> Artigos</h2>
+      <div class="grid-wins two" id="art-list"></div>
+    </section>
+
+    <!-- ============ HABILIDADES ============ -->
+    <section id="habilidades" class="sec">
+      <h2 class="sec-title"><span>06</span> Habilidades & conquistas</h2>
+      <div class="cols">
+        <div class="win reveal" data-win>
+          <div class="tb"><span class="ico" data-icon="gear"></span><span class="t">Gerenciador de Dispositivos</span>
+            <button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Fechar">✕</button></div>
+          <div class="body tree" id="tree"></div>
+        </div>
+        <div class="win reveal" data-win>
+          <div class="tb"><span class="ico" data-icon="trophy"></span><span class="t">C:\Conquistas</span>
+            <button data-min aria-label="Minimizar">_</button><button data-max aria-label="Maximizar">□</button><button data-close aria-label="Fechar">✕</button></div>
+          <div class="body trophies" id="trophies"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section id="contato" class="sec contato">
+      <h2 class="neon small" data-text="VAMOS CONVERSAR?">VAMOS CONVERSAR?</h2>
+      <div class="win reveal contact-win" data-win>
+        <div class="tb"><span class="ico" data-icon="mail"></span><span class="t">Nova mensagem</span>
+          <button data-min aria-label="Minimizar">_</button><button data-close aria-label="Fechar">✕</button></div>
+        <div class="body plain">
+          <p>Estou aberta a novos desafios em <b>dados</b>, <b>BI</b> e <b>desenvolvimento web</b>: presencial, híbrido ou remoto.</p>
+          <div class="btns" id="contacts"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year"></span> Thay Bellona · feito à mão com HTML, CSS e JavaScript puro</p>
+    <p><a href="desktop.html">Abrir o ThayOS 98 em modo desktop clássico →</a></p>
   </footer>
 
-  <div id="shutdown">Agora você pode desligar o computador com segurança.<br><small style="font-size:13px;color:#aaa">(clique para voltar)</small></div>
+  <!-- ============ BARRA DE TAREFAS ============ -->
+  <nav class="taskbar" aria-label="Seções">
+    <button class="start" id="start" aria-haspopup="menu" aria-expanded="false"><span data-icon="logo"></span>Iniciar</button>
+    <div class="tasks" id="tasks"></div>
+    <div class="tray">
+      <button id="crt-toggle" title="Liga/desliga efeito de monitor CRT" aria-pressed="true">📺</button>
+      <button id="cat-btn" title="Chamar a Tabby">🐱</button>
+      <span id="clock"></span>
+    </div>
+  </nav>
+  <div class="start-menu" id="start-menu" role="menu">
+    <div class="banner"><b>Thay</b>OS 98</div>
+    <ul id="start-list"></ul>
+  </div>
 
-  <noscript><p style="color:#fff;padding:20px">Ative o JavaScript para ver o portfólio.</p></noscript>
+  <div class="walker" id="walker" aria-hidden="true"></div>
+  <div class="shutdown" id="shutdown">Agora você pode desligar o computador com segurança.<small>(clique para voltar)</small></div>
 
   <script src="content.js"></script>
-  <script src="app.js"></script>
+  <script src="icons.js"></script>
+  <script src="landing.js"></script>
 </body>
 </html>
