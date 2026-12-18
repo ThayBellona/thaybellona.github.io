@@ -6,7 +6,7 @@ Portfólio da Thay Bellona, analista de dados (Power BI), desenvolvedora web e d
 
 ## O que tem
 
-- Topo que é uma área de trabalho Win98 clássica (verde-água), com ícones que levam às seções e um bloco de notas de novidades
+- Topo que é uma área de trabalho Win98 clássica (verde-água), com ícones que levam às seções, um bloco de notas de novidades e uma Lixeira com surpresa
 - Janelas Win98 que dá para arrastar, minimizar, maximizar e fechar
 - Projetos e artigos organizados em janelas com abas
 - **Demo interativa da Tabby**: um painel fictício de Power BI e o popup da extensão com abas (Extrair, Exportar, Sobre)

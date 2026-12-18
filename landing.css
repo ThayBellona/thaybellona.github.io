@@ -48,6 +48,16 @@ body.crt::after {
 .dicon > span:last-child { padding: 1px 3px; line-height: 1.2; }
 .dicon:hover > span:last-child, .dicon:focus > span:last-child { background: #000080; outline: 1px dotted #fff; }
 .dicon:focus { outline: none; }
+button.dicon { background: none; border: 0; font: inherit; cursor: pointer; }
+
+/* lixeira */
+.win.trash-win { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, 92vw); z-index: 41000; }
+.win.trash-win[hidden] { display: none; }
+.trash-body { display: flex; flex-wrap: wrap; gap: 10px; min-height: 120px; align-content: flex-start; }
+.tfile { width: 92px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 12px; word-break: break-word; transition: opacity .3s, transform .3s; }
+.tfile svg { width: 32px; height: 32px; display: block; }
+.trash-body.empty .tfile { opacity: 0; transform: scale(.5); }
+.btn.small { min-width: 0; padding: 1px 8px; font-size: 12px; }
 
 /* bloco de notas de novidades */
 .win.news-win { position: absolute; right: 28px; top: 40px; width: 270px; transform: rotate(1.5deg); }
@@ -331,6 +341,6 @@ main { background: var(--teal); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .caret, .scroll-hint { animation: none; }
+  .scroll-hint { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }

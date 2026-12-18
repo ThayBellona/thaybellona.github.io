@@ -162,6 +162,7 @@ function setupWindows() {
       w.classList.toggle("max");
       document.body.style.overflow = w.classList.contains("max") ? "hidden" : "";
     }
+    if (btn.hasAttribute("data-close") && w.hasAttribute("data-dialog")) { w.hidden = true; return; }
     if (btn.hasAttribute("data-close")) {
       if (w.classList.contains("max")) { w.classList.remove("max"); document.body.style.overflow = ""; }
       w.classList.add("closed");
@@ -220,7 +221,6 @@ function setupWindows() {
 function typer() {
   const roles = ["analista de dados", "especialista em Power BI", "desenvolvedora web", "designer gráfica", "pesquisadora", "criadora da Tabby 🐱"];
   const el = $("#typer");
-  if (reduced) { el.textContent = roles.join(" · "); return; }
   let r = 0, i = 0, del = false;
   (function tick() {
     const w = roles[r];
@@ -384,7 +384,24 @@ function setupTaskbar() {
   crtBtn.onclick = () => setCrt(!document.body.classList.contains("crt"));
 }
 
+/* ---------------- lixeira ---------------- */
+function setupTrash() {
+  const win = $("#trash-win"), files = $("#trash-files"), status = $("#trash-status");
+  $("#trash-btn").onclick = () => { win.hidden = false; win.style.zIndex = 41000; $("#trash-empty").focus(); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") win.hidden = true; });
+  $("#trash-empty").onclick = () => {
+    if (files.classList.contains("empty")) return;
+    files.classList.add("empty");
+    status.textContent = "Lixeira vazia ✨";
+    setTimeout(() => {
+      files.classList.remove("empty");
+      status.textContent = "Ops, voltaram. Bugs são assim 🐛";
+    }, 2200);
+  };
+}
+
 render();
+setupTrash();
 $$(".tabbed").forEach((w) => bindTabs(w));
 setupWindows();
 typer();

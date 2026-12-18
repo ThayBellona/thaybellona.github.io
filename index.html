@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="landing.css?v=536775">
+  <link rel="stylesheet" href="landing.css?v=633760">
 </head>
 <body class="crt">
   <a class="skip" href="#sobre">Pular para o conteúdo</a>
@@ -28,6 +28,7 @@
       <a class="dicon" href="#habilidades"><span data-icon="gear"></span><span>Habilidades</span></a>
       <a class="dicon" href="#contato"><span data-icon="mail"></span><span>Contato</span></a>
       <a class="dicon" href="desktop.html"><span data-icon="computer"></span><span>Modo desktop</span></a>
+      <button class="dicon" id="trash-btn" type="button"><span data-icon="trash"></span><span>Lixeira</span></button>
     </nav>
 
     <div class="hero-inner">
@@ -63,6 +64,19 @@
         </ul>
       </div>
     </div>
+    <div class="win trash-win" id="trash-win" data-win data-dialog hidden role="dialog" aria-label="Lixeira">
+      <div class="tb"><span class="ico" data-icon="trash"></span><span class="t">Lixeira</span>
+        <button data-close aria-label="Fechar">✕</button></div>
+      <div class="menu"><span>Arquivo</span><span>Editar</span><span>Exibir</span><span>Ajuda</span></div>
+      <div class="body trash-body" id="trash-files">
+        <div class="tfile"><span data-icon="doc"></span><span>versao_final_FINAL2.pbix</span></div>
+        <div class="tfile"><span data-icon="doc"></span><span>planilha_sem_nome (3).xlsx</span></div>
+        <div class="tfile"><span data-icon="doc"></span><span>codigo_que_funcionava.js</span></div>
+        <div class="tfile"><span data-icon="notepad"></span><span>medo_de_dar_push.txt</span></div>
+      </div>
+      <div class="status"><div id="trash-status">4 objeto(s)</div><div><button class="btn small" id="trash-empty" type="button">Esvaziar Lixeira</button></div></div>
+    </div>
+
     <a class="scroll-hint" href="#sobre" aria-label="Rolar para baixo">▼</a>
   </header>
 
@@ -228,8 +242,8 @@
 
   <div class="shutdown" id="shutdown">Agora você pode desligar o computador com segurança.<small>(clique para voltar)</small></div>
 
-  <script src="content.js?v=536775"></script>
-  <script src="icons.js?v=536775"></script>
-  <script src="landing.js?v=536775"></script>
+  <script src="content.js?v=633760"></script>
+  <script src="icons.js?v=633760"></script>
+  <script src="landing.js?v=633760"></script>
 </body>
 </html>
